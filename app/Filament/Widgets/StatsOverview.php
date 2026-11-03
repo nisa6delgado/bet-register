@@ -43,6 +43,7 @@ class StatsOverview extends StatsOverviewWidget
         $lost = 0;
 
         $bets = Bet::query()
+            ->where('result', '!=', 'Abierto')
             ->whereDate('created_at', '>=', $from)
             ->whereDate('created_at', '<=', $until);
             
