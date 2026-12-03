@@ -122,7 +122,11 @@ class BetsTable extends TableWidget
                     ->button()
                     ->icon('heroicon-o-pencil-square')
                     ->modalWidth(Width::Large)
-                    ->modalSubmitActionLabel('Guardar cambios')
+                    ->modalSubmitAction(function (Action $action) {
+                        return $action
+                            ->label('Guardar cambios')
+                            ->icon('heroicon-o-check-circle');
+                    })
                     ->fillForm(fn ($record): array => [
                         'description' => $record->description,
                         'amount' => $record->amount,

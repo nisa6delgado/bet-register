@@ -55,7 +55,11 @@ class Dashboard extends BaseDashboard
                 ->label('Filtros')
                 ->icon('heroicon-o-funnel')
                 ->modalWidth(Width::Large)
-                ->modalSubmitActionLabel('Filtrar')
+                ->modalSubmitAction(function (Action $action) {
+                    return $action
+                        ->label('Filtrar')
+                        ->icon('heroicon-o-check-circle');
+                })
                 ->fillForm(fn () => [
                     'from' => $this->from ?? Carbon::now()->startOfMonth()->format('Y-m-d'),
                     'until' => $this->until ?? Carbon::now()->endOfMonth()->format('Y-m-d'),
