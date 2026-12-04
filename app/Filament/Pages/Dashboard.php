@@ -60,6 +60,11 @@ class Dashboard extends BaseDashboard
                         ->label('Filtrar')
                         ->icon('heroicon-o-check-circle');
                 })
+                ->modalCancelAction(function (Action $action) {
+                    return $action
+                        ->label('Cancelar')
+                        ->icon('heroicon-o-x-circle');
+                })
                 ->fillForm(fn () => [
                     'from' => $this->from ?? Carbon::now()->startOfMonth()->format('Y-m-d'),
                     'until' => $this->until ?? Carbon::now()->endOfMonth()->format('Y-m-d'),

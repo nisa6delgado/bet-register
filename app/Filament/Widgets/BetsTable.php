@@ -127,6 +127,11 @@ class BetsTable extends TableWidget
                             ->label('Guardar cambios')
                             ->icon('heroicon-o-check-circle');
                     })
+                    ->modalCancelAction(function (Action $action) {
+                        return $action
+                            ->label('Cancelar')
+                            ->icon('heroicon-o-x-circle');
+                    })
                     ->fillForm(fn ($record): array => [
                         'description' => $record->description,
                         'amount' => $record->amount,
