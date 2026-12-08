@@ -155,6 +155,16 @@ class Dashboard extends BaseDashboard
                         ->send();
 
                     return redirect('/');
+                })
+                ->modalCancelAction(function (Action $action) {
+                    return $action
+                        ->label('Cancelar')
+                        ->icon('heroicon-o-x-circle');
+                })
+                ->modalSubmitAction(function (Action $action) {
+                    return $action
+                        ->label('Registrar')
+                        ->icon('heroicon-o-check-circle');
                 }),
         ];
     }
